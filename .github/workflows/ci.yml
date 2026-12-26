@@ -3,6 +3,7 @@ name: CI
 env:
   COMPOSE_INTERACTIVE_NO_CLI: 1
   PHP_CS_FIXER_IGNORE_ENV: 1
+  COMPOSER_NO_SECURITY_BLOCKING: 1
   GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
 on:
@@ -13,24 +14,26 @@ on:
 
 jobs:
   pest:
-    name: Pest (P${{ matrix.php }} - L${{ matrix.laravel }})
+    name: Pest (P${{ matrix.php }} - L${{ matrix.laravel }} - I${{ matrix.inertia }})
 
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
         include:
-          - laravel: 9
-            php: "8.0"
-          - laravel: 10
-            php: "8.2"
-          - laravel: 11
-            php: "8.3"
-          - laravel: 12
-            php: "8.4"
+          - { laravel: 10, inertia: 1, php: "8.1" }
+          - { laravel: 10, inertia: 2, php: "8.2" }
+          - { laravel: 11, inertia: 2, php: "8.3" }
+          - { laravel: 11, inertia: 3, php: "8.3" }
+          - { laravel: 12, inertia: 2, php: "8.4" }
+          - { laravel: 12, inertia: 3, php: "8.4" }
+          - { laravel: 13, inertia: 2, php: "8.5" }
+          - { laravel: 13, inertia: 3, php: "8.5" }
+          - { laravel: 13, inertia: 3, php: "8.6" }
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
@@ -40,29 +43,31 @@ jobs:
           coverage: none
 
       - name: Install composer dependencies
-        run: composer require "illuminate/support:^${{ matrix.laravel }}"
+        run: composer require -W --no-interaction "illuminate/support:^${{ matrix.laravel }}" "inertiajs/inertia-laravel:^${{ matrix.inertia }}"
 
       - name: Run tests
-        run: vendor/bin/pest
+        run: vendor/bin/pest --fail-on-deprecation --fail-on-warning
 
   phpstan:
     name: Static analysis (PHPStan) – (${{ matrix.php }} - L${{ matrix.laravel }})
 
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
         include:
-          - laravel: 9
-            php: "8.0"
-          - laravel: 10
-            php: "8.2"
-          - laravel: 11
-            php: "8.3"
-          - laravel: 12
-            php: "8.4"
+          - { laravel: 10, inertia: 1, php: "8.1" }
+          - { laravel: 10, inertia: 2, php: "8.2" }
+          - { laravel: 11, inertia: 2, php: "8.3" }
+          - { laravel: 11, inertia: 3, php: "8.3" }
+          - { laravel: 12, inertia: 2, php: "8.4" }
+          - { laravel: 12, inertia: 3, php: "8.4" }
+          - { laravel: 13, inertia: 2, php: "8.5" }
+          - { laravel: 13, inertia: 3, php: "8.5" }
+          - { laravel: 13, inertia: 3, php: "8.6" }
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
@@ -72,7 +77,7 @@ jobs:
           coverage: none
 
       - name: Install composer dependencies
-        run: composer install
+        run: composer require -W --no-interaction "illuminate/support:^${{ matrix.laravel }}" "inertiajs/inertia-laravel:^${{ matrix.inertia }}"
 
       - name: Run phpstan
         run: vendor/bin/phpstan analyse

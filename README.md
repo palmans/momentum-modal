@@ -19,6 +19,12 @@ Check out the [demo app](https://modal.advanced-inertia.com) demonstrating the M
 
 ## Installation
 
+### Requirements
+
+- PHP 8.1+
+- Laravel 10.x, 11.x, 12.x or 13.x
+- `inertiajs/inertia-laravel` 1.x, 2.x or 3.x
+
 ### Laravel
 
 Install the package into your Laravel app.

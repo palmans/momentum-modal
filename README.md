@@ -35,24 +35,18 @@ composer require based/momentum-modal
 
 ### Vue 3
 
-Install the frontend package.
+This repository also contains the frontend package for **Inertia 3** (`resources/js`). It is not on the npm registry: install it from GitHub, using the same tags as the Composer package.
 
 ```bash
-npm i momentum-modal
-# or
-yarn add momentum-modal
+npm i "@palmans/momentum-modal@github:palmans/momentum-modal#semver:^1.1.0"
 ```
 
 > **Warning**
-> The package utilizes `axios` under the hood. If your app is already using `axios` as a dependency, make sure to lock it to the same version Inertia uses.
->
-> ```bash
-> npm i axios@1.2.0
-> ```
+> `momentum-modal` on the npm registry is the original package. It only supports Inertia 1.x and 2.x; use that one (and import from `momentum-modal`) if you are not on Inertia 3 yet.
 
 ### React
 
-Install the frontend package.
+Install the original frontend package. This fork has no React client for Inertia 3.
 
 ```bash
 npm i momentum-modal-react
@@ -77,7 +71,7 @@ Put the `Modal` component somewhere within the layout.
 
 ```vue
 <script setup>
-import { Modal } from 'momentum-modal'
+import { Modal } from '@palmans/momentum-modal'
 </script>
 
 <template>
@@ -109,7 +103,7 @@ Set up a `modal` plugin with the same component resolver you use to render Inert
 
 ```javascript
 // Vue
-import { modal } from "momentum-modal"
+import { modal } from "@palmans/momentum-modal"
 
 createInertiaApp({
   resolve: (name) => resolvePageComponent(name, import.meta.glob("./Pages/**/*.vue")),
@@ -144,7 +138,7 @@ createInertiaApp({
 
 ```javascript
 // Vue
-import { modal } from "momentum-modal"
+import { modal } from "@palmans/momentum-modal"
 
 createInertiaApp({
   resolve: (name) => require(`./Pages/${name}`),

@@ -1,0 +1,17 @@
+{
+  "name": "@palmans/momentum-modal",
+  "version": "1.1.0",
+  "description": "Vue 3 client for Momentum Modal, for Inertia 3",
+  "private": true,
+  "license": "MIT",
+  "repository": "github:palmans/momentum-modal",
+  "type": "module",
+  "exports": "./resources/js/index.js",
+  "files": [
+    "resources/js"
+  ],
+  "peerDependencies": {
+    "@inertiajs/vue3": "^3.0.0",
+    "vue": "^3.3.0"
+  }
+}
